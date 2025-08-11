@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>For Bahar ❤️</title>
+<style>
+body {
+margin: 0;
+padding: 0;
+font-family: sans-serif;
+text-align: center;
+background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+background-repeat: no-repeat;
+background-attachment: fixed;
+background-size: cover;
+overflow-x: hidden;
+position: relative;
+}
+h1 {
+font-size: 2rem;
+margin-top: 20vh;
+color: #d6336c;
+animation: fadeIn 2s ease-in-out forwards;
+position: relative;
+z-index: 10;
+}
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+#btn {
+padding: 12px 25px;
+background: #ff4d6d;
+color: white;
+border: none;
+border-radius: 25px;
+cursor: pointer;
+font-size: 1rem;
+margin-top: 20px;
+transition: background 0.3s;
+position: relative;
+z-index: 10;
+}
+#btn:hover {
+background: #ff1e4d;
+}
+.hidden {
+display: none;
+}
+.hearts {
+position: fixed;
+width: 100%;
+height: 100%;
+z-index: 1;
+top: 0;
+left: 0;
+overflow: hidden;
+pointer-events: none;
+}
+.heart {
+position: absolute;
+font-size: 1rem;
+opacity: 0.8;
+animation: float linear forwards;
+user-select: none;
+filter: drop-shadow(0 0 2px #ff3366);
+}
+@keyframes float {
+0% {
+transform: translateY(100vh) translateX(0) rotate(0deg) scale(1);
+opacity: 0.8;
+}
+50% {
+transform: translateY(50vh) translateX(calc(var(--move-x) / 2)) rotate(180deg) scale(1.2);
+opacity: 0.9;
+}
+100% {
+transform: translateY(-20vh) translateX(var(--move-x)) rotate(360deg) scale(0.5);
+opacity: 0;
+}
+}
+/* قلب وسط صفحه با انیمیشن تپش */
+.pulse-heart {
+position: relative;
+width: 70px;
+height: 70px;
+margin: 30px auto;
+background: #ff4d6d;
+transform: rotate(-45deg);
+animation: pulse 1s infinite;
+filter: drop-shadow(0 0 10px #ff4d6d);
+z-index: 10;
+}
+.pulse-heart::before,
+.pulse-heart::after {
+content: "";
+position: absolute;
+width: 70px;
+height: 70px;
+background: #ff4d6d;
+border-radius: 50%;
+}
+.pulse-heart::before {
+top: -30px;
+left: 0;
+}
+.pulse-heart::after {
+left: 30px;
+top: 0;
+}
+@keyframes pulse {
+0% { transform: rotate(-45deg) scale(1); }
+50% { transform: rotate(-45deg) scale(1.1); }
+100% { transform: rotate(-45deg) scale(1); }
+}
+h3 {
+color: #b00040;
+font-size: 1.2rem;
+padding: 0 15px;
+position: relative;
+z-index: 10;
+}
+</style>
+</head>
+<body>
+<audio autoplay loop>
+<source src="🔗" type="audio/mp3">
+</audio>
+<div class="hearts"></div>
+<h1 id="welcome"></h1>
+<button id="btn">برای تو 💌</button>
+<div id="content" class="hidden">
+<div class="pulse-heart"></div>
+<h3>❤️ بهار، تو بهترین دلیل برای لبخندهای منی</h3>
+</div>
+<script>
+const text = "Happy birthday, Bahar ❤️";
+let i = 0;
+function typeWriter() {
+if (i < text.length) {
+document.getElementById("welcome").innerHTML += text.charAt(i);
+i++;
+setTimeout(typeWriter, 150);
+}
+}
+typeWriter();
+// قلب‌ها
+function createHeart() {
+const heart = document.createElement("div");
+heart.classList.add("heart");
+heart.style.left = Math.random() * 100 + "vw";
+const size = (Math.random() * 1.5 + 0.8).toFixed(2);
+heart.style.fontSize = size + "rem";
+heart.style.animationDuration = (Math.random() * 4 + 4) + "s";
+heart.style.setProperty('--move-x', (Math.random() * 40 - 20) + 'px');
+heart.innerHTML = "❤️";
+document.querySelector(".hearts").appendChild(heart);
+setTimeout(() => { heart.remove(); }, 8000);
+}
+setInterval(createHeart, 250);
+// کاغذ رنگی
+function createConfettiPiece() {
+const colors = ["#ff4d6d", "#ff9f1c", "#2ec4b6", "#e71d36", "#3a86ff", "#8338ec"];
+const confetti = document.createElement("div");
+confetti.classList.add("confetti");
+confetti.style.left = Math.random() * 100 + "vw";
+confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+document.body.appendChild(confetti);
+setTimeout(() => confetti.remove(), 5000);
+}
+function startConfetti() {
+let confettiInterval = setInterval(() => {
+for (let i = 0; i < 20; i++) {
+createConfettiPiece();
+}
+}, 300);
+setTimeout(() => clearInterval(confettiInterval), 5000);
+}
+document.getElementById("btn").addEventListener("click", () => {
+document.getElementById("content").classList.remove("hidden");
+document.getElementById("btn").style.display = "none";
+startConfetti();
+});
+</script>
+</body>
+</html>
